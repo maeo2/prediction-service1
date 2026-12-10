@@ -3,13 +3,9 @@ const controller = require("../controllers/prediction.controller");
 
 const router = express.Router();
 
+router.get("/health", controller.health);
+router.get("/ready", controller.ready);
 router.get("/features", controller.getFeatures);
 router.post("/predictions", controller.predict);
+
 module.exports = router;
-
-
-
-
-
-
-// esto exporta rutas

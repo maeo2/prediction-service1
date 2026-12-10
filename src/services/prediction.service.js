@@ -82,9 +82,22 @@ async function predict(features) {
         latencyMs
     };
 }
+const MODEL_VERSION = "v1.0";
+
+// Indicar si la sesión de ONNX Runtime está inicializada
+function isModelReady() {
+    return session !== undefined;
+}
+
+// Obtener la versión del modelo
+function getModelVersion() {
+    return MODEL_VERSION;
+}
 
 module.exports = {
     initModel,
+    isModelReady,
+    getModelVersion,
     getFeatures,
     predict
 };
